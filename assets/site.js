@@ -29,13 +29,13 @@ if (model) {
   });
   document.querySelector('#model-expand').addEventListener('click', async () => {
     if (!document.fullscreenEnabled || !stage.requestFullscreen) {
-      status.textContent = 'Use “Open the design separately” for a larger view.';
+      status.textContent = 'Fullscreen is unavailable in this browser.';
       return;
     }
     try {
       await stage.requestFullscreen();
     } catch {
-      status.textContent = 'Use “Open the design separately” for a larger view.';
+      status.textContent = 'Fullscreen is unavailable in this browser.';
     }
   });
   document.querySelector('#model-close').addEventListener('click', async () => {

@@ -1,6 +1,6 @@
-# Behaviour Button showcase
+# Behaviour Button Project
 
-A buildless, responsive project website in the Studio editorial direction. Open `index.html` through a local web server. All files required by the page are in this folder; no npm install, build command, backend or account is required.
+A buildless, responsive case study in the NICA portfolio style. Open `index.html` through a local web server. All files required by the page are in this folder; no npm install, build command, backend or account is required.
 
 ## Local preview
 
@@ -10,11 +10,11 @@ Serve this folder, for example with `python -m http.server 8767 --bind 127.0.0.1
 
 Upload the contents of this folder to the root of the repository used for the website, including `.nojekyll`. In the repository Settings → Pages, select the branch and root directory containing `index.html`. Relative paths support both a user site and a project site under `/repository-name/`.
 
-The site contains `index.html`, `development.html`, `model-timeline.html` and `report.html`. Keep the `assets` directory beside them. The original local source files and internal project records are not part of the website.
+The case study lives in `index.html`. The old `development.html` and `model-timeline.html` URLs forward to its sections. The participant report loads inline from `report.html`, which is also available directly. Keep the `assets` directory beside these files. The original local source files and internal project records are not part of the website.
 
 ## Google Sites
 
-On Google Sites, add a **Full page embed** and enter the published GitHub Pages URL. Publish the Google Site, then check the live desktop and mobile page. The links between the project pages work inside the embed. “Open full experience” opens a separate tab.
+On Google Sites, add a **Full page embed** and enter the published GitHub Pages URL. Publish the Google Site, then check the live desktop and mobile page. The navigation links jump to sections within the embed.
 
 The local report loads only after the visitor selects “Try the report”. The iframe uses `./report.html?embedded=1`; “Open full report” opens the same report in a separate tab. The player announces readiness only after the report runtime sends its ready signal. Reload and the direct report link remain available if the embedded player cannot start.
 
@@ -38,14 +38,11 @@ Archival reference: [the original shared Figma prototype](https://www.figma.com/
 
 ## Editing
 
-- `assets/site.css`: shared colours, spacing and responsive layouts.
-- `index.html`: main page content and links.
-- `development.html`: 14 development chapters, from the 2023 kit and pilot through the seven 2.0 hub designs, wider pilot and future ambitions.
-- `assets/development.css`: development page styles.
-- `assets/history`: 34 supplied development photographs and two MP4 clips with posters. The videos use manual playback and do not preload.
-- `model-timeline.html`: chronological Designs 1–7 model gallery.
-- `assets/model-timeline.json`: the seven design descriptions and individual model paths.
-- `assets/model-timeline.css` and `assets/model-timeline.js`: timeline layout and design selection.
+- `index.html`: overview, participant report, interactive Design 7 enclosure and all 14 development chapters.
+- `assets/showcase.css` and `assets/showcase-navigation.js`: single-page layout, styling and section navigation.
+- `assets/site.css` and `assets/development.css`: shared widgets and development chapter styles.
+- `assets/history`: 34 supplied development photographs and two MP4 clips with posters. The clips play as muted inline loops when visible.
+- `assets/history-video.js`: loop playback, pause controls and reduced-motion handling.
 - `assets/site.js`: 3D model controls.
 - `report.html`: standalone participant report, also used by the main-page player.
 - `assets/report-player.js`: on-demand local report loader and readiness handling.
@@ -53,22 +50,7 @@ Archival reference: [the original shared Figma prototype](https://www.figma.com/
 - `assets/report/report-runtime.js`: report navigation and animation runtime.
 - `assets/report/report-scenes.js`: locally bundled scene and interaction data from the supplied Figma export.
 - `assets/report`: report-specific vector scene data and original chart images, kept beside the runtime files.
-- `assets/design-7.glb`: replace this with the finished textured model when ready.
+- `assets/design-7.glb`: the Design 7 enclosure model with a matte charcoal material.
 - `assets/model-poster.webp`: the matching static model preview.
 
-The current GLB is the cream-coloured Design 7 enclosure. The assembled black kit is shown in the photographs. Product photos, report cover and development imagery were derived from supplied project assets; originals are preserved. `model-viewer.min.js` is the bundled Google model-viewer 4.4.0 runtime; its license is included alongside it.
-
-## Adding models to the timeline
-
-Designs 1–6 currently use `assets/design-7.glb` as an explicitly labelled placeholder; Design 7 uses its own enclosure model. Each JSON entry has its own `modelSrc` and `poster`, so replacing one design does not affect the others.
-
-To add a model, place its GLB and matching poster in `assets`, then update that design's entry in `assets/model-timeline.json`:
-
-```json
-"modelSrc": "./assets/design-1.glb",
-"modelStatus": "available",
-"poster": "./assets/design-1-poster.webp",
-"modelLabel": "Design 1 enclosure model"
-```
-
-Keep the seven entries in major-design order. Revision 6.3 and Design 6.4 Slim belong in Design 6's `revisionNote`. The page reads this file over HTTP; use the local preview server rather than opening the HTML with a `file:` URL. No files are uploaded by the model viewer.
+The 3D model shows the final Design 7 enclosure. Designs 1–6 are documented in the development chapters, and old model links lead to those chapters. The assembled kit is shown in the photographs. Product photos, report cover and development imagery were derived from supplied project assets. `model-viewer.min.js` is the bundled Google model-viewer 4.4.0 runtime; its license is included alongside it.

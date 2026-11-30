@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191d51">
   <meta name="description" content="An interactive example participant report from the Behaviour Button study, preserved as a standalone HTML5 experience.">
-  <title>Participant report · Behaviour Button</title>
-  <link rel="stylesheet" href="./assets/report/report.css?v=20261012-2">
+  <title>Participant report · Behaviour Button Project</title>
+  <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/report/report.css?v=20261130-icons">
   <script defer src="./assets/report/report-scenes.js?v=20261012-2"></script>
   <script defer src="./assets/report/report-runtime.js?v=20261012-2"></script>
 </head>
 <body>
   <main class="report-app" id="report-app" aria-label="Behaviour Button example participant report">
     <header class="report-header">
-      <a href="./index.html#experience" class="back-to-project">← Behaviour Button</a>
+      <a href="./index.html#experience" class="back-to-project"><svg class="report-ui-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6 6-6-6 6-6"/></svg><span>Behaviour Button</span></a>
       <span>Example participant report</span>
     </header>
     <div class="report-viewport" id="report-viewport">
@@ -23,9 +24,9 @@
       </section>
     </div>
     <nav class="report-controls" aria-label="Report controls">
-      <button id="previous-page" type="button" aria-label="Previous page" title="Previous page (Left arrow)">←</button>
+      <button id="previous-page" type="button" aria-label="Previous page" title="Previous page (Left arrow)"><svg class="report-ui-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6 6-6-6 6-6"/></svg></button>
       <span class="page-position" id="page-position" aria-live="polite" aria-atomic="true">1 / 12</span>
-      <button id="next-page" type="button" aria-label="Next page" title="Next page (Right arrow)">→</button>
+      <button id="next-page" type="button" aria-label="Next page" title="Next page (Right arrow)"><svg class="report-ui-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
       <span class="control-divider" aria-hidden="true"></span>
       <button id="pause-report" type="button" aria-pressed="false" title="Pause automatic transitions (Space)">Pause</button>
       <button id="fit-report" type="button" aria-pressed="false" title="Switch between fitting the page and fitting its width">Larger</button>
